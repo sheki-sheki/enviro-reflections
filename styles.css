@@ -29,8 +29,8 @@ body {
 .globe {
   width: 160px; height: 160px; position: relative;
   border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, #9be7ff, #4fa3d1 70%, #2e7da8);
-  box-shadow: 0 0 40px rgba(79,163,209,.5), inset -10px -10px 30px rgba(0,0,0,.2);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 40px rgba(79,163,209,.5);
 }
 .globe-ring {
   position: absolute; inset: -12px;
@@ -38,12 +38,16 @@ body {
   border-radius: 50%;
   animation: spin 6s linear infinite;
 }
-.kitty-runner {
-  position: absolute; top: 50%; left: 50%;
-  font-size: 34px;
+.globe-img {
+  width: 100%; height: 100%; object-fit: contain; border-radius: 50%;
   animation: orbit 3s linear infinite;
-  transform-origin: 0 0;
 }
+.hero-kitty {
+  width: 180px; height: auto; max-height: 220px; object-fit: contain;
+  filter: drop-shadow(0 10px 20px rgba(79,163,209,.3));
+  animation: float 3s ease-in-out infinite;
+}
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 @keyframes orbit {
   from { transform: rotate(0deg) translateX(95px) rotate(0deg); }
   to { transform: rotate(360deg) translateX(95px) rotate(-360deg); }
