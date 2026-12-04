@@ -6,7 +6,7 @@
 <title>Shekinah's EnviSci Reflections</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css" />
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -44,6 +44,26 @@
 </header>
 
 <main class="container">
+  <!-- Hero -->
+  <section class="hero card">
+    <div class="hero-text">
+      <div class="hero-kicker">ENVIRONMENTAL SCIENCE · E-PORTFOLIO</div>
+      <h1 class="hero-title">Envi<span class="accent">Sci</span><br/><span class="hero-sub">Reflections</span></h1>
+      <p class="hero-name">Shekinah</p>
+      <p class="hero-tag">Weekly thoughts on nature, sustainability, and our planet 🌱</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="hero-circle">🐱</div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="card about">
+    <h2>About 🌸</h2>
+    <p>Hi, I'm <strong>Shekinah</strong>. This is my Environmental Science E-Portfolio — a cozy corner where I share my weekly reflections, links, and files. Visitors can react and leave comments, but only I can edit. Thanks for stopping by!</p>
+  </section>
+
+  <!-- Owner panel -->
   <section id="ownerPanel" class="card hidden">
     <h2>Owner Panel 🛠️</h2>
     <p class="muted">Only you can see this. Add a new reflection below.</p>
@@ -62,13 +82,14 @@
     <ul id="visitorList" class="list"></ul>
   </section>
 
+  <!-- Reflections bento grid -->
   <section class="card">
     <h2>Weekly Reflections 📓</h2>
-    <div id="reflections" class="reflections"></div>
+    <div id="reflections" class="reflections bento"></div>
   </section>
 </main>
 
-<footer class="footer">Made with 💙 & 🌱 · Hello Kitty theme</footer>
+<footer class="footer">Made with 💙 & 🌱 · Hello Kitty theme · Shekinah's EnviSci</footer>
 
 <script src="config.js"></script>
 <script src="utils.js"></script>
