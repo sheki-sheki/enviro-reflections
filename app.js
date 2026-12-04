@@ -101,6 +101,7 @@ async function loadReflections() {
       ${tags.length ? `<div class="tags">🏷️ ${tags.map(U.escapeHtml).join(', ')}</div>` : ''}
       <p>${U.escapeHtml(r.content)}</p>
       ${r.show_thumbnail && r.thumbnail_url ? `<img class="thumb" src="${U.escapeHtml(r.thumbnail_url)}" alt="thumbnail"/>` : ''}
+      ${r.content_after ? `<p>${U.escapeHtml(r.content_after)}</p>` : ''}
       ${safeLink ? `<a class="link" href="${U.escapeHtml(safeLink)}" target="_blank" rel="noopener">🔗 Link</a><br/>` : ''}
       ${r.file_url ? `<a class="filelink" href="${U.escapeHtml(r.file_url)}" target="_blank">📎 Attachment</a>` : ''}
       ${isOwner ? `<div class="owner-actions"><button class="btn danger" data-delete="${r.id}">🗑️ Delete</button></div>` : ''}
@@ -173,6 +174,7 @@ async function customReact(rid) {
 $('addRefBtn').addEventListener('click', async () => {
   const title = $('refTitle').value.trim();
   const content = $('refContent').value.trim();
+  const contentAfter = $('refContentAfter').value.trim();
   const tags = $('refTags').value.trim();
   const link = $('refLink').value.trim();
   const showThumb = $('showThumb').checked;
@@ -204,13 +206,14 @@ $('addRefBtn').addEventListener('click', async () => {
   if (link && !safeLink) { msg.textContent = 'Invalid link URL.'; return; }
 
   const { error } = await sb.from('reflections').insert({
-    title, content, link_url: safeLink, thumbnail_url, file_url, show_thumbnail: showThumb,
+    title, content, content_after: contentAfter || null, link_url: safeLink, thumbnail_url, file_url, show_thumbnail: showThumb,
     created_by: currentUser.email, tags: tags || null,
   });
   if (error) { msg.textContent = error.message; return; }
   msg.textContent = 'Published! 🎉';
   $('refTitle').value = '';
   $('refContent').value = '';
+  $('refContentAfter').value = '';
   $('refTags').value = '';
   $('refLink').value = '';
   $('refThumb').value = '';
