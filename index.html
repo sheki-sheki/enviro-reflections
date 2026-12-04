@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shekina's Environmental Science Reflections</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div id="loader" class="loader">
+  <div class="globe">
+    <div class="globe-ring"></div>
+    <div class="kitty-runner" aria-label="Hello Kitty running around the globe">🐱</div>
+  </div>
+  <p class="loader-text">Loading your green world… 🌍</p>
+</div>
+
+<div id="authModal" class="modal hidden">
+  <div class="modal-card">
+    <h2>Welcome! 🌸</h2>
+    <p class="muted">Please enter your email to continue. No passwords or codes needed for guests.</p>
+    <input id="emailInput" type="email" placeholder="your@email.com" />
+    <div id="ownerPassWrap" class="hidden">
+      <input id="passInput" type="password" placeholder="Owner password" />
+    </div>
+    <label class="remember"><input type="checkbox" id="rememberEmail" /> Remember my email next time</label>
+    <div class="modal-actions">
+      <button id="loginBtn" class="btn primary">Continue</button>
+    </div>
+    <p id="authMsg" class="msg"></p>
+  </div>
+</div>
+
+<header class="topbar">
+  <div class="brand">🌸 Shekina's Enviro Reflections 🌍</div>
+  <div class="topbar-actions">
+    <button id="exportBtn" class="btn">📄 Export PDF</button>
+    <div class="userchip" id="userChip"></div>
+  </div>
+</header>
+
+<main class="container">
+  <section id="ownerPanel" class="card hidden">
+    <h2>Owner Panel 🛠️</h2>
+    <p class="muted">Only you can see this. Add a new reflection below.</p>
+    <input id="refTitle" placeholder="Reflection title" />
+    <textarea id="refContent" placeholder="Write your weekly reflection..."></textarea>
+    <input id="refTags" placeholder="Tags (comma separated, e.g. Week 1, Pollution)" />
+    <input id="refLink" placeholder="Optional link (https://...)" />
+    <label>Thumbnail image (optional): <input type="file" id="refThumb" accept="image/*" /></label>
+    <label>Attachment file (optional): <input type="file" id="refFile" /></label>
+    <label class="remember"><input type="checkbox" id="showThumb" checked /> Show thumbnail to viewers</label>
+    <button id="addRefBtn" class="btn primary">Publish Reflection</button>
+    <p id="addMsg" class="msg"></p>
+
+    <h3>Visitors 👀</h3>
+    <ul id="visitorList" class="list"></ul>
+  </section>
+
+  <section class="card">
+    <h2>Weekly Reflections 📓</h2>
+    <div id="reflections" class="reflections"></div>
+  </section>
+</main>
+
+<footer class="footer">Made with 💙 & 🌱 · Hello Kitty theme</footer>
+
+<script src="config.js"></script>
+<script src="utils.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
